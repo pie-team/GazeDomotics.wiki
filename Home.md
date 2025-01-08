@@ -9,7 +9,15 @@ We, four french graduate students, work on the project to develop a low-cost, op
 ## Utilisation de OpenFace
 Alors on a des problèmes de versions. OpenFace à été développé sur une version différentes des distributions de notre machines.
 On a passé beaucoup de temps à essayer de télécharger en vain, une solution approprié serait d'utiliser des dockers dans lequels est notre application.
+
 ### 1er approche on va faire des transferts de fichier entre le docker et notre ordi
+- On ouvre un container en partageant les dossiers : docker run -it -v ./data:/home/openface-build/data -v ./output:/home/openface-build/output algebr/openface:latest 
+1) Donc On récupère une frame de notre webcam puis on enregistre la frame sur ./data.
+2) On traite l'image avec OpenFace : 
+docker exec -it 2b /home/openface-build/build/bin/FaceLandmarkImg -gaze -f /home/openface-build/data/frame.jpg -of /home/openface-build/output/output.csv
+
+3) On récupère avec panda le fichier CSV et les coordonnées qui nous intéresse
+2) Objectif : demander des taches à notre docker pour qu'il soit dispo tout le temps comme un serveur.
  
 Bon une façon pratique d'utiliser OpenFace et de créer une FastAPI sur le docker et après on demandera les information à ce docker. 
 Donc première étape c'est de convertir notre docker images pour qu'il deviennet un serveur.
