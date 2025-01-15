@@ -21,3 +21,9 @@ docker exec -it 2b /home/openface-build/build/bin/FaceLandmarkImg -gaze -f /home
  
 Bon une façon pratique d'utiliser OpenFace et de créer une FastAPI sur le docker et après on demandera les information à ce docker. 
 Donc première étape c'est de convertir notre docker images pour qu'il deviennet un serveur.
+
+Problème quand on veut passer docker sur la Raspberry Pi il y a un conflit entre architecture des processeur (arm64/amd64) 
+Se problème se résout apparament bien ... A Faire.
+
+### 2e approche, Docker Composeon a dans le repo d'OpenFace les fichier docker compose qui nous permettent d'utiliser OpenFace en tant que service avec docker compose. 
+I
