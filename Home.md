@@ -11,6 +11,9 @@ Alors on a des problèmes de versions. OpenFace à été développé sur une ver
 On a passé beaucoup de temps à essayer de télécharger en vain, une solution approprié serait d'utiliser des dockers dans lequels est notre application.
 
 ### 1er approche on va faire des transferts de fichier entre le docker et notre ordi
+
+
+## Commande pour a
 - On ouvre un container en partageant les dossiers : docker run -it -v ./data:/home/openface-build/data -v ./output:/home/openface-build/output algebr/openface:latest 
 1) Donc On récupère une frame de notre webcam puis on enregistre la frame sur ./data.
 2) On traite l'image avec OpenFace : 
