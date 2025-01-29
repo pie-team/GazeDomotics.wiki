@@ -51,3 +51,32 @@ FROM ubuntu:18.04 -> FROM arm64v8/ubuntu:18.04
 
 ### 2e approche, Docker Composeon a dans le repo d'OpenFace les fichier docker compose qui nous permettent d'utiliser OpenFace en tant que service avec docker compose. 
 I
+
+
+# Utiliser Docker sur la raspberry pi.
+On a enfin réussi à utiliser OpenFace sur la raspberry pi. 
+## Intro 
+Nous voulons utiliser le programme OpenFace sur la raspberry pi pour notre application d'eye tracking. Le principale challenge est l'installation de ce logiciel sur la pi pour respecter toutes les compatibilités lié au changement d'environement. 
+
+## Installer Openface sur la raspberry pi (à faire que une fois normalement)
+Le code d'openface se trouve sur https://github.com/TadasBaltrusaitis/OpenFace, seulement l'installation à été vérifié sur Ubunut 14.04, 16.04 et 18.04 et les processeurs AMD (la plupart des processeur d'ordinateur portable, pas de la pi, utilise une architecture AMD). 
+
+Problème : 
+- l'OS de la pi est **Debian GNU/Linux 12 (bookworm)** en tapant la commande `cat /etc/os-release`
+- Le processeur de la pi est d'une architecture ARM (ou aarch64 c'est la même chose). L'architecture peut être trouvé en tapant `lscpu` et première ligne.
+
+Dans la section "issue" du github, il y a quelque personne qui ont réussi à compiller OpenFace sous ces contraintes directement sur la raspberry pi.
+Pour notre part on est parti sur un Docker où on virtualise la machine qui va héberger OpenFace. Quelques changement ont été fait notament dans la façon dont il compilait les programmes. 
+Rapidement Docker permet de créer une sorte de virtual machine avec l'OS souhaité pour régler le problème 'ça marche mais que sur ma machine'.
+Pour télécharger directement la version qui nous à permis d'executer OpenFace sur la raspberry pi il faut aller sur ce repository branche **OP-RP** (pour OpenFace-RaspberryPi).
+Après avoir cloner le repo il faut faire la commande `docker compose build`. Cette commande va chercher le ficher compose.yaml et va build l'image docker. 
+En executant `docker images` vous pouvez voir la liste de toute les image. openface/openface devrait apparaître. 
+
+## Executer le container 
+Après avoir build l'image docker il faut la run (donc à partir d'une image on va créer une machine qui executera notre programme). On fait la commande 
+`docker compose run -d openface` le flag `-d` c'est pour dire qu'on lance en dettach mode (sans terminal) parce qu'on a pas besoin du terminal.
+Le nom de mon images est `openface`.
+Ensuite tout est bon si en executant `docker exec <Nom du container> echo hello` ça vous renvoie bien `hello`.
+On peut ensuite dès qu'on a fini eteindre le service avec `docker stop <nom du container>`.
+Pour relancer le container on peut faire `docker start <nom du container>` 
+
