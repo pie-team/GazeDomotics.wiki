@@ -21,7 +21,21 @@ J'ai suivi ce tutoriel : https://docs.docker.com/engine/install/debian/
 
 ## Installation d'OpenFace. 
 Le lien original du projet OpenFace se trouve sur [OpenFace](https://github.com/TadasBaltrusaitis/OpenFace). Le github contient les fichiers sources (principalement en C++ et Matlab). Notre but va être de modifier les fichier de compilation pour les adapter à la Pi. J'ai créer une fork du projet OpenFace sur mon compte, on va utiliser ce projet qui compile bien sur la Pi.
-    `git clone http du projet`
+    `git clone lien du projet`
+    `cd OpenFace`
+Ensuite on va préciser sur qu'elle arhitecture de GPU on travail, puis on va lancer le conainer avec docker compose. Docker compose est un autre moyen de lancer des build d'image. Aller voir la doc.
+    `TARGETARCH=<architecture cpu> docker compose up`
+`TARGETARCH` est soit égale à arm64v8 ou amd64. (peut être ca va changer avec la compilation multiplatforme). 
+Tous se lane bien et vous devriez pouvoir utiliser OpenFace. 
+
+## Utilisation d'OpenFace 
+Dans le projet inital d'OpenFace, on installait sur notre container OpenFace. On pouvait donc librement utiliser toutes les fonctions d'OpenFace sur notre container. Voici le lien de toutes les commandes OpenFace et comment les utiliser : https://github.com/TadasBaltrusaitis/OpenFace/wiki/Command-line-arguments à lire avant de continuer. OpenFace ne nous donne pas directement un script qui prend un flux vidéo en entrée et nous renvoie un flux de données correspondant au gaze. Nous utilisons la fonction FeatureExtraction qui prend en entrée une image/ une vidéo/ une webcam. Nous allons utiliser de la OpenFace de la manière suivante : 
+- On capture une image avec notre webcam
+- On l'envoie à notre docker 
+- Dans notre docker on demande à OpenFace de traiter l'image  
+[Avant d'écrire cette partie il faut tester l'option de gouget pour voir si c'est pas plus rapide]
+
+ 
 
 
 
