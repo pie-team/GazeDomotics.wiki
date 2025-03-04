@@ -35,6 +35,9 @@ Dans le projet inital d'OpenFace, on installait sur notre container OpenFace. On
 - Dans notre docker on demande à OpenFace de traiter l'image  
 [Avant d'écrire cette partie il faut tester l'option de gouget pour voir si c'est pas plus rapide]
 
+
+Lien pour l'issue pour mon modifier l'installation d'OpenFace pour que ça marche sur la raspberry Pi : https://github.com/TadasBaltrusaitis/OpenFace/issues/1105
+
  
 
 
