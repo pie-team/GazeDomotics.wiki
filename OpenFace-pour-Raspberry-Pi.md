@@ -7,6 +7,8 @@ La documentation de OpenFace est bien fourni et donne un guide d'installation. C
 - L'architecture du processeur, la Raspberry Pi à un CPU d'architecture arm64 (ou AArch64 c'est la même chose) alors que l'installation d'OpenFace à été tester avec un processeur d'architecture amd64. Notament certain flag pour les compileurs sont propres à chaque architecture de CPU. 
 Pour toutes ces raison on a choisi de ne pas installer directement OpenFace sur la Raspberry Pi (ce qui est possible avec quelques changements).
 
+# Solution d'installation directe
+
 # Solution avec Docker
 ## Présentation
 Rapidement, docker est un service qui va nous permettre de créer des petites machines virtuel qui pourront tourner sur notre Raspberry Pi. Pour plus d'information : [What is Docker?](https://docs.docker.com/get-started/docker-overview/). Grace à Docker, on va pouvoir émuler une version de Ubuntu 18.04 qui fonctionne sur notre Raspberry Pi. Nous avons régler le problème de l'OS ! Il manque à régler le problème du CPU. On verra comment on fait ça avec l'installation.
